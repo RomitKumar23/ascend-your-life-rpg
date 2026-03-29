@@ -161,6 +161,12 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   penalty: { active: false, challenge: '', quote: '', failedTask: '' },
 
+  goals: [
+    { id: 'g1', title: 'Complete 100 missions', description: 'Finish 100 tasks across all categories', targetDate: '2026-06-01', xpReward: 500, status: 'in-progress' },
+    { id: 'g2', title: 'Reach Level 20', description: 'Level up to 20 through consistent effort', targetDate: '2026-12-31', xpReward: 1000, status: 'pending' },
+    { id: 'g3', title: '30-day gym streak', description: 'Hit the gym every day for 30 days', targetDate: '2026-04-30', xpReward: 300, status: 'in-progress' },
+  ],
+
   completeTask: (taskId) => set((state) => {
     const task = state.tasks.find(t => t.id === taskId);
     if (!task) return state;
@@ -216,5 +222,13 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   addTask: (task) => set((state) => ({
     tasks: [...state.tasks, { ...task, id: Date.now().toString(), status: 'todo' }],
+  })),
+
+  addGoal: (goal) => set((state) => ({
+    goals: [...state.goals, { ...goal, id: Date.now().toString(), status: 'pending' as GoalStatus }],
+  })),
+
+  updateGoalStatus: (goalId, status) => set((state) => ({
+    goals: state.goals.map(g => g.id === goalId ? { ...g, status } : g),
   })),
 }));
