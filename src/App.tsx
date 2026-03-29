@@ -12,6 +12,7 @@ import Leaderboard from "./pages/Leaderboard";
 import AICoach from "./pages/AICoach";
 import Community from "./pages/Community";
 import Profile from "./pages/Profile";
+import Goals from "./pages/Goals";
 import SettingsPage from "./pages/SettingsPage";
 import NotFound from "./pages/NotFound";
 
@@ -28,6 +29,7 @@ const App = () => (
             <Route path="/" element={<Dashboard />} />
             <Route path="/tasks" element={<Tasks />} />
             <Route path="/habits" element={<Habits />} />
+            <Route path="/goals" element={<Goals />} />
             <Route path="/rewards" element={<Rewards />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/ai-coach" element={<AICoach />} />

@@ -2,6 +2,8 @@ import { create } from 'zustand';
 
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'boss';
 export type TaskStatus = 'todo' | 'in-progress' | 'completed' | 'failed';
+export type MissionType = 'daily' | 'habit' | 'goal';
+export type GoalStatus = 'pending' | 'in-progress' | 'completed' | 'failed';
 
 export interface Task {
   id: string;
@@ -11,6 +13,16 @@ export interface Task {
   deadline?: string;
   category: string;
   status: TaskStatus;
+  missionType?: MissionType;
+}
+
+export interface Goal {
+  id: string;
+  title: string;
+  description: string;
+  targetDate: string;
+  xpReward: number;
+  status: GoalStatus;
 }
 
 export interface Habit {
@@ -64,6 +76,7 @@ interface GameState {
   tasks: Task[];
   habits: Habit[];
   rewards: Reward[];
+  goals: Goal[];
   leaderboard: LeaderboardEntry[];
   penalty: PenaltyState;
   weeklyXP: number[];
@@ -75,6 +88,8 @@ interface GameState {
   unlockReward: (rewardId: string) => void;
   dismissPenalty: () => void;
   addTask: (task: Omit<Task, 'id' | 'status'>) => void;
+  addGoal: (goal: Omit<Goal, 'id' | 'status'>) => void;
+  updateGoalStatus: (goalId: string, status: GoalStatus) => void;
 }
 
 const PUNISHMENTS = [
@@ -107,12 +122,12 @@ export const useGameStore = create<GameState>((set, get) => ({
   weeklyXP: [120, 250, 180, 320, 200, 280, 150],
 
   tasks: [
-    { id: '1', title: 'Complete project proposal', difficulty: 'hard', xpReward: 80, category: 'Work', status: 'todo', deadline: 'Today' },
-    { id: '2', title: 'Review pull requests', difficulty: 'medium', xpReward: 40, category: 'Work', status: 'in-progress', deadline: 'Today' },
-    { id: '3', title: 'Read 30 pages', difficulty: 'easy', xpReward: 20, category: 'Growth', status: 'todo' },
-    { id: '4', title: 'Deploy staging build', difficulty: 'boss', xpReward: 150, category: 'Work', status: 'todo', deadline: 'Tomorrow' },
-    { id: '5', title: 'Write unit tests', difficulty: 'medium', xpReward: 50, category: 'Work', status: 'completed' },
-    { id: '6', title: 'Morning run 5K', difficulty: 'hard', xpReward: 60, category: 'Fitness', status: 'completed' },
+    { id: '1', title: 'Complete project proposal', difficulty: 'hard', xpReward: 80, category: 'Work', status: 'todo', deadline: 'Today', missionType: 'daily' },
+    { id: '2', title: 'Review pull requests', difficulty: 'medium', xpReward: 40, category: 'Work', status: 'in-progress', deadline: 'Today', missionType: 'daily' },
+    { id: '3', title: 'Read 30 pages', difficulty: 'easy', xpReward: 20, category: 'Growth', status: 'todo', missionType: 'habit' },
+    { id: '4', title: 'Deploy staging build', difficulty: 'boss', xpReward: 150, category: 'Work', status: 'todo', deadline: 'Tomorrow', missionType: 'goal' },
+    { id: '5', title: 'Write unit tests', difficulty: 'medium', xpReward: 50, category: 'Work', status: 'completed', missionType: 'daily' },
+    { id: '6', title: 'Morning run 5K', difficulty: 'hard', xpReward: 60, category: 'Fitness', status: 'completed', missionType: 'habit' },
   ],
 
   habits: [
@@ -145,6 +160,12 @@ export const useGameStore = create<GameState>((set, get) => ({
   ],
 
   penalty: { active: false, challenge: '', quote: '', failedTask: '' },
+
+  goals: [
+    { id: 'g1', title: 'Complete 100 missions', description: 'Finish 100 tasks across all categories', targetDate: '2026-06-01', xpReward: 500, status: 'in-progress' },
+    { id: 'g2', title: 'Reach Level 20', description: 'Level up to 20 through consistent effort', targetDate: '2026-12-31', xpReward: 1000, status: 'pending' },
+    { id: 'g3', title: '30-day gym streak', description: 'Hit the gym every day for 30 days', targetDate: '2026-04-30', xpReward: 300, status: 'in-progress' },
+  ],
 
   completeTask: (taskId) => set((state) => {
     const task = state.tasks.find(t => t.id === taskId);
@@ -201,5 +222,13 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   addTask: (task) => set((state) => ({
     tasks: [...state.tasks, { ...task, id: Date.now().toString(), status: 'todo' }],
+  })),
+
+  addGoal: (goal) => set((state) => ({
+    goals: [...state.goals, { ...goal, id: Date.now().toString(), status: 'pending' as GoalStatus }],
+  })),
+
+  updateGoalStatus: (goalId, status) => set((state) => ({
+    goals: state.goals.map(g => g.id === goalId ? { ...g, status } : g),
   })),
 }));

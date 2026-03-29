@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, ListTodo, Repeat, Gift, Trophy,
-  Bot, Users, User, Settings, Swords, ChevronLeft, ChevronRight
+  Bot, Users, User, Settings, Swords, ChevronLeft, ChevronRight, Target
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -11,6 +11,7 @@ const navItems = [
   { title: 'Dashboard', path: '/', icon: LayoutDashboard },
   { title: 'Tasks', path: '/tasks', icon: ListTodo },
   { title: 'Habits', path: '/habits', icon: Repeat },
+  { title: 'Goals', path: '/goals', icon: Target },
   { title: 'Rewards', path: '/rewards', icon: Gift },
   { title: 'Leaderboard', path: '/leaderboard', icon: Trophy },
   { title: 'AI Coach', path: '/ai-coach', icon: Bot },

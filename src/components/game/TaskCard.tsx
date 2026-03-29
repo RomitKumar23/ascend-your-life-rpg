@@ -1,4 +1,4 @@
-import { Task, useGameStore } from '@/store/gameStore';
+import { Task, MissionType, useGameStore } from '@/store/gameStore';
 import { Check, X, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -8,6 +8,12 @@ const difficultyStyles: Record<string, string> = {
   medium: 'difficulty-medium',
   hard: 'difficulty-hard',
   boss: 'difficulty-boss',
+};
+
+const missionTypeStyles: Record<MissionType, { label: string; className: string }> = {
+  daily: { label: 'DAILY', className: 'text-primary border-primary/30 bg-primary/10' },
+  habit: { label: 'HABIT', className: 'text-accent border-accent/30 bg-accent/10' },
+  goal: { label: 'GOAL', className: 'border-info/30 bg-info/10 text-info' },
 };
 
 export function TaskCard({ task }: { task: Task }) {
@@ -40,6 +46,14 @@ export function TaskCard({ task }: { task: Task }) {
             <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
               {task.category}
             </span>
+            {task.missionType && (
+              <span className={cn(
+                "text-[10px] uppercase tracking-wider px-1.5 py-0.5 border font-medium",
+                missionTypeStyles[task.missionType].className
+              )}>
+                {missionTypeStyles[task.missionType].label}
+              </span>
+            )}
           </div>
           <p className={cn(
             "text-sm font-medium",
