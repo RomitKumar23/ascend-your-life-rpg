@@ -11,6 +11,7 @@ const navItems = [
   { title: 'Dashboard', path: '/', icon: LayoutDashboard },
   { title: 'Tasks', path: '/tasks', icon: ListTodo },
   { title: 'Habits', path: '/habits', icon: Repeat },
+  { title: 'Goals', path: '/goals', icon: Target },
   { title: 'Rewards', path: '/rewards', icon: Gift },
   { title: 'Leaderboard', path: '/leaderboard', icon: Trophy },
   { title: 'AI Coach', path: '/ai-coach', icon: Bot },

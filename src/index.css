@@ -51,6 +51,59 @@
     --danger: 0 70% 50%;
     --success: 145 60% 45%;
     --info: 210 80% 55%;
+
+    /* Mission type colors */
+    --mission-daily: 270 80% 60%;
+    --mission-habit: 30 90% 55%;
+    --mission-goal: 185 80% 55%;
+  }
+
+  .light {
+    --background: 0 0% 97%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 270 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 92%;
+    --secondary-foreground: 240 5% 30%;
+
+    --muted: 240 5% 92%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 45 90% 50%;
+    --accent-foreground: 240 10% 10%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 85%;
+    --input: 240 5% 85%;
+    --ring: 270 80% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 30%;
+    --sidebar-primary: 270 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 94%;
+    --sidebar-accent-foreground: 240 10% 10%;
+    --sidebar-border: 240 5% 88%;
+    --sidebar-ring: 270 80% 55%;
+
+    --xp-glow: 270 80% 55%;
+    --gold: 45 90% 50%;
+    --danger: 0 70% 50%;
+    --success: 145 60% 40%;
+    --info: 210 80% 50%;
+    --mission-daily: 270 80% 55%;
+    --mission-habit: 30 90% 50%;
+    --mission-goal: 185 80% 45%;
   }
 }
 

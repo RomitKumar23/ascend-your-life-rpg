@@ -2,6 +2,8 @@ import { create } from 'zustand';
 
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'boss';
 export type TaskStatus = 'todo' | 'in-progress' | 'completed' | 'failed';
+export type MissionType = 'daily' | 'habit' | 'goal';
+export type GoalStatus = 'pending' | 'in-progress' | 'completed' | 'failed';
 
 export interface Task {
   id: string;
