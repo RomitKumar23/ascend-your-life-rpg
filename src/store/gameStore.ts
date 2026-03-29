@@ -122,12 +122,12 @@ export const useGameStore = create<GameState>((set, get) => ({
   weeklyXP: [120, 250, 180, 320, 200, 280, 150],
 
   tasks: [
-    { id: '1', title: 'Complete project proposal', difficulty: 'hard', xpReward: 80, category: 'Work', status: 'todo', deadline: 'Today' },
-    { id: '2', title: 'Review pull requests', difficulty: 'medium', xpReward: 40, category: 'Work', status: 'in-progress', deadline: 'Today' },
-    { id: '3', title: 'Read 30 pages', difficulty: 'easy', xpReward: 20, category: 'Growth', status: 'todo' },
-    { id: '4', title: 'Deploy staging build', difficulty: 'boss', xpReward: 150, category: 'Work', status: 'todo', deadline: 'Tomorrow' },
-    { id: '5', title: 'Write unit tests', difficulty: 'medium', xpReward: 50, category: 'Work', status: 'completed' },
-    { id: '6', title: 'Morning run 5K', difficulty: 'hard', xpReward: 60, category: 'Fitness', status: 'completed' },
+    { id: '1', title: 'Complete project proposal', difficulty: 'hard', xpReward: 80, category: 'Work', status: 'todo', deadline: 'Today', missionType: 'daily' },
+    { id: '2', title: 'Review pull requests', difficulty: 'medium', xpReward: 40, category: 'Work', status: 'in-progress', deadline: 'Today', missionType: 'daily' },
+    { id: '3', title: 'Read 30 pages', difficulty: 'easy', xpReward: 20, category: 'Growth', status: 'todo', missionType: 'habit' },
+    { id: '4', title: 'Deploy staging build', difficulty: 'boss', xpReward: 150, category: 'Work', status: 'todo', deadline: 'Tomorrow', missionType: 'goal' },
+    { id: '5', title: 'Write unit tests', difficulty: 'medium', xpReward: 50, category: 'Work', status: 'completed', missionType: 'daily' },
+    { id: '6', title: 'Morning run 5K', difficulty: 'hard', xpReward: 60, category: 'Fitness', status: 'completed', missionType: 'habit' },
   ],
 
   habits: [
