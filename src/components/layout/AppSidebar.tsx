@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, ListTodo, Repeat, Gift, Trophy,
-  Bot, Users, User, Settings, Swords, ChevronLeft, ChevronRight
+  Bot, Users, User, Settings, Swords, ChevronLeft, ChevronRight, Target
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
