@@ -13,6 +13,16 @@ export interface Task {
   deadline?: string;
   category: string;
   status: TaskStatus;
+  missionType?: MissionType;
+}
+
+export interface Goal {
+  id: string;
+  title: string;
+  description: string;
+  targetDate: string;
+  xpReward: number;
+  status: GoalStatus;
 }
 
 export interface Habit {
