@@ -76,6 +76,7 @@ interface GameState {
   tasks: Task[];
   habits: Habit[];
   rewards: Reward[];
+  goals: Goal[];
   leaderboard: LeaderboardEntry[];
   penalty: PenaltyState;
   weeklyXP: number[];
@@ -87,6 +88,8 @@ interface GameState {
   unlockReward: (rewardId: string) => void;
   dismissPenalty: () => void;
   addTask: (task: Omit<Task, 'id' | 'status'>) => void;
+  addGoal: (goal: Omit<Goal, 'id' | 'status'>) => void;
+  updateGoalStatus: (goalId: string, status: GoalStatus) => void;
 }
 
 const PUNISHMENTS = [
