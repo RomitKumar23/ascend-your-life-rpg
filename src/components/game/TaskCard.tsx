@@ -46,6 +46,14 @@ export function TaskCard({ task }: { task: Task }) {
             <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
               {task.category}
             </span>
+            {task.missionType && (
+              <span className={cn(
+                "text-[10px] uppercase tracking-wider px-1.5 py-0.5 border font-medium",
+                missionTypeStyles[task.missionType].className
+              )}>
+                {missionTypeStyles[task.missionType].label}
+              </span>
+            )}
           </div>
           <p className={cn(
             "text-sm font-medium",
