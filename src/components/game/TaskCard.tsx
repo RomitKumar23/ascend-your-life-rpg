@@ -1,4 +1,4 @@
-import { Task, useGameStore } from '@/store/gameStore';
+import { Task, MissionType, useGameStore } from '@/store/gameStore';
 import { Check, X, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -8,6 +8,12 @@ const difficultyStyles: Record<string, string> = {
   medium: 'difficulty-medium',
   hard: 'difficulty-hard',
   boss: 'difficulty-boss',
+};
+
+const missionTypeStyles: Record<MissionType, { label: string; className: string }> = {
+  daily: { label: 'DAILY', className: 'text-primary border-primary/30 bg-primary/10' },
+  habit: { label: 'HABIT', className: 'text-accent border-accent/30 bg-accent/10' },
+  goal: { label: 'GOAL', className: 'border-info/30 bg-info/10 text-info' },
 };
 
 export function TaskCard({ task }: { task: Task }) {
